@@ -1,0 +1,56 @@
+[
+  {
+    "name": "genesis-x",
+    "html_url": "https://github.com/Toca-Toca/genesis-x",
+    "description": "A digital organism that adapts to unseen worlds - lightning, lava, sky drops - with a live terminal ECG. Pure stdlib Python, zero dependencies.",
+    "topics": [
+      "portfolio"
+    ],
+    "language": "Python",
+    "created_at": "2026-12-13T08:48:13Z"
+  },
+  {
+    "name": "ithkuil-translator",
+    "html_url": "https://github.com/Toca-Toca/ithkuil-translator",
+    "description": "English to New Ithkuil (Ithkuil IV) neuro-symbolic translator with Pydantic LLM semantic parser, rule-based morphological compiler, and schematic SVG/PNG script renderer.",
+    "topics": [
+      "conlang",
+      "ithkuil",
+      "ithkuil-iv",
+      "llama-cpp",
+      "llm",
+      "neuro-symbolic",
+      "portfolio",
+      "pydantic",
+      "python",
+      "svg"
+    ],
+    "language": "Python",
+    "created_at": "2026-11-28T05:22:37Z"
+  },
+  {
+    "name": "radial-qr",
+    "html_url": "https://github.com/Toca-Toca/radial-qr",
+    "description": "Custom Circular Visual Data Encoding System (Radial QR)",
+    "topics": [
+      "computer-vision",
+      "flask",
+      "portfolio",
+      "python",
+      "qr-code",
+      "visual-encoding"
+    ],
+    "language": "HTML",
+    "created_at": "2026-08-16T16:20:22Z"
+  },
+  {
+    "name": "diary-app",
+    "html_url": "https://github.com/Toca-Toca/diary-app",
+    "description": "Smart Diary App using PyQt5",
+    "topics": [
+      "portfolio"
+    ],
+    "language": "Python",
+    "created_at": "2026-08-16T16:20:19Z"
+  }
+]
