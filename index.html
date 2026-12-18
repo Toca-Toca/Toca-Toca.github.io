@@ -496,9 +496,9 @@
         return article;
       }
 
-      fetch('https://api.github.com/users/Toca-Toca/repos?sort=created&per_page=100')
+      fetch('./repos.json')
         .then(function (res) {
-          if (!res.ok) throw new Error('GitHub API ' + res.status);
+          if (!res.ok) throw new Error('repos.json ' + res.status);
           return res.json();
         })
         .then(function (repos) {

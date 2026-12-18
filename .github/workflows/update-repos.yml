@@ -1,0 +1,60 @@
+name: Update portfolio repos
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate repos.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          req = urllib.request.Request(
+              "https://api.github.com/users/Toca-Toca/repos?sort=created&per_page=100",
+              headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "portfolio-updater",
+              },
+          )
+          with urllib.request.urlopen(req) as r:
+              repos = json.load(r)
+
+          out = [
+              {
+                  "name": x["name"],
+                  "html_url": x["html_url"],
+                  "description": x["description"],
+                  "topics": x.get("topics", []),
+                  "language": x["language"],
+                  "created_at": x["created_at"],
+              }
+              for x in repos
+              if not x["fork"]
+              and x.get("description")
+              and "portfolio" in (x.get("topics") or [])
+          ]
+
+          with open("repos.json", "w") as f:
+              json.dump(out, f, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repos.json
+          git diff --cached --quiet || (git commit -m "Update repos.json" && git push)
