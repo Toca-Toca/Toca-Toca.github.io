@@ -61,6 +61,7 @@ two-tone colors so the mark reads as printed on the paper theme (R-25 contrast).
 - Only real content: three real repositories, three real contact links, no statistics,
   no testimonials (R-17, R-18, R-36, R-38).
 - New public repositories are appended at view time from the GitHub API (loading and
-  error states included, static list as fallback). Their copy is the repo's own
+  error states included, static list as fallback), but only when the owner opts in by
+  adding the topic `portfolio` to the repo on GitHub. Their copy is the repo's own
   description, never rewritten by a model; the three curated entries keep hand-written
   copy.

@@ -447,9 +447,16 @@
         'Toca-Toca.github.io': true,
         'Toca-Toca': true
       };
+      var SHOW_TOPIC = 'portfolio';
       var MAX_EXTRA = 8;
       var container = document.getElementById('new-repos');
       if (!container) return;
+
+      function hasShowTopic(repo) {
+        return (repo.topics || []).some(function (t) {
+          return t.toLowerCase() === SHOW_TOPIC;
+        });
+      }
 
       function entry(repo) {
         var article = document.createElement('article');
@@ -498,7 +505,7 @@
           container.textContent = '';
           repos
             .filter(function (repo) {
-              return !repo.fork && !CURATED[repo.name] && repo.description;
+              return !repo.fork && !CURATED[repo.name] && repo.description && hasShowTopic(repo);
             })
             .slice(0, MAX_EXTRA)
             .forEach(function (repo) {
