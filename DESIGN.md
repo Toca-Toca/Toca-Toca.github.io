@@ -38,9 +38,10 @@ No monospace. Uppercase letterspaced labels only for the dateline, small and rar
 - small ring numerals (01, 02, 03) as section and entry markers.
 
 This motif is the one repeated gesture that makes the page belong to Tacco.
-At its center sits the Python logo in its flat brand colors (#3776ab, #ffd43b),
-official path data from python.org: an established brand mark, not invented
-decoration, and the owner requested it explicitly (R-01 brand carve-out).
+At its center sits the Python logo, official path data from python.org, rendered
+in ink (currentColor): an established brand mark, not invented decoration, and
+the owner requested it explicitly. Monochrome ink was chosen over the brand's
+two-tone colors so the mark reads as printed on the paper theme (R-25 contrast).
 
 ## Dials
 
